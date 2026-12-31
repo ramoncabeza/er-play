@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emociones Radio - En Vivo</title>
+
+    <!-- METADATOS PARA COMPARTIR (OPEN GRAPH / FACEBOOK / WHATSAPP / BLUESKY) -->
+    <meta property="og:title" content="Emociones Radio">
+    <meta property="og:description" content="La emisora de la música del recuerdo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://er-play.vercel.app">
+    <meta property="og:image" content="https://1.bp.blogspot.com/-5cFQLUdRRjY/XRsBRZaQAsI/AAAAAAAALm4/whTDUMWqpmAqE8yXduggMtx-DuJ17_CYACLcBGAs/s400/emociones-1600x800.png">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:type" content="image/png">
+
+    <!-- METADATOS PARA X (TWITTER) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Emociones Radio">
+    <meta name="twitter:description" content="La emisora de la música del recuerdo.">
+    <meta name="twitter:image" content="https://1.bp.blogspot.com/-5cFQLUdRRjY/XRsBRZaQAsI/AAAAAAAALm4/whTDUMWqpmAqE8yXduggMtx-DuJ17_CYACLcBGAs/s400/emociones-1600x800.png">
+
+    <style>
+        body {
+            background-color: #0b0813;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .player-container {
+            position: relative;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 26px;
+            border: 1px solid red;
+            background-color: #0b0719; /* Fondo oscuro para resaltar los picos */
+            box-shadow: -1px 1px 10px 10px rgba(79, 38, 212, 0.48);
+            overflow: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* Asegura que el reproductor y tus redes queden por encima de las ondas */
+        .player-container > *:not(.wave-canvas) {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Lienzo de las ondas musicales en el fondo */
+        .wave-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .station-info {
+            background-color: rgba(11, 8, 19, 0.75); /* Tu opacidad original que respeta el GIF */
+            padding: 12px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        .station-title {
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+            text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 1px;
+        }
+        .station-slogan {
+            color: #ffcccc;
+            font-size: 1rem;
+            margin: 0;
+            font-style: italic;
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+        video {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="player-container">
+        <!-- Logo SVG Emisora -->
+        <div class="station-info">
+            <!-- Logo Completo Emociones Radio -->
+<svg xmlns="http://w3.org" viewBox="0 0 420 150" width="280" height="100" role="img" aria-label="Emociones Radio On Line">
+  <!-- Ícono de Audífonos -->
+  <g fill="none" stroke="#c8d7f7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Diadema -->
+    <path d="M180 42 A30 30 0 0 1 240 42" />
+    <!-- Almohadilla izquierda -->
+    <rect x="172" y="38" width="11" height="22" rx="5" fill="#0404db" />
+    <!-- Almohadilla derecha -->
+    <rect x="237" y="38" width="11" height="22" rx="5" fill="#0404db" />
+  </g>
+
+  <!-- Texto Principal: EMOCIONES -->
+  <text x="210" y="102" 
+        text-anchor="middle" 
+        font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+        font-weight="300" 
+        font-size="40" 
+        letter-spacing="10" 
+        fill="#c8d7f7">
+    EMOCIONES
+  </text>
+
+  <!-- Subtítulo: RADIO ON LINE -->
+  <text x="210" y="130" 
+        text-anchor="middle" 
+        font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+        font-weight="400" 
+        font-size="14" 
+        letter-spacing="8" 
+        fill="#c8d7f7">
+    Radio OnLine
+  </text>
+  </svg>
+        </div>
+        <!-- Bloque de Identificación de la Emisora Oculto por diseño temporal --
+        <div class="station-info">
+            <h1 class="station-title">Emociones Radio</h1>
+            <p class="station-slogan">La emisora de la música del recuerdo.</p>
+        </div> -->
+
+        <!-- Reproductor de Streaming -->
+        <video src="https://das-edge12-live365-dal02.cdnstream.com/a57422" 
+               controls 
+               autoplay 
+               playsinline
+               preload="auto">
+        </video>
+        
+        <!-- Bloque Redes Sociales -->
+        <div class="station-info">
+            <!-- Bloque Final Centrado: Barra de Redes Sociales -->
+          <tr>
+            <td align="center" style="padding: 12px 24px 24px 24px; border-top: 1px solid #eeeeee; text-align: center;">
+              <table align="center" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
+                <tr>
+                  <!-- Telegram -->
+                  <td style="padding: 0 8px;">
+                    <a href="https://t.me/EmocionesRadio" target="_blank" style="text-decoration: none;">
+                      <img src="https://img.icons8.com/ios-filled/64/c8d7f7/telegram-app.png" alt="Telegram" width="24" height="24" style="display: block; border: 0;">
+                    </a>
+                  </td>
+                  <!-- WhatsApp -->
+                  <td style="padding: 0 8px;">
+                    <a href="https://chat.whatsapp.com/DBavrXsCkOOJqOu5ErQA6h?s=sh&p=a&iam=2" target="_blank" style="text-decoration: none;">
+                      <img src="https://img.icons8.com/ios-filled/64/c8d7f7/whatsapp--v1.png" alt="WhatsApp" width="24" height="24" style="display: block; border: 0;">
+                    </a>
+                  </td>
+                  <!-- Facebook -->
+                  <td style="padding: 0 8px;">
+                    <a href="https://www.facebook.com/EmocionesRadio/" target="_blank" style="text-decoration: none;">
+                      <img src="https://img.icons8.com/ios-filled/64/c8d7f7/facebook-new.png" alt="Facebook" width="24" height="24" style="display: block; border: 0;">
+                    </a>
+                  </td>
+                  <!-- Web Site -->
+                  <td style="padding: 0 8px;">
+                    <a href="https://emociones-radio.uk/" target="_blank" style="text-decoration: none;">
+                      <img src="https://img.icons8.com/ios-filled/64/c8d7f7/web.png" alt="website" width="24" height="24" style="display: block; border: 0;">
+                    </a>
+                  </td>
+                  <!-- Blogger -->
+                  <td style="padding: 0 8px;">
+                    <a href="https://emociones-radio.blogspot.com" target="_blank" style="text-decoration: none;">
+                      <img src="https://img.icons8.com/ios-filled/64/c8d7f7/blogger.png" alt="Blogger" width="24" height="24" style="display: block; border: 0;">
+                    </a>
+                  </td>
+                </tr>
+        </div>
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const container = document.querySelector(".player-container");
+    const media = container ? container.querySelector("video, audio") : null;
+    if (!container || !media) return;
+
+    // Crea el canvas automáticamente en el fondo del contenedor
+    const canvas = document.createElement("canvas");
+    canvas.className = "wave-canvas";
+    container.prepend(canvas);
+    const ctx = canvas.getContext("2d");
+
+    const bars = 44; // Cantidad de barras de frecuencia
+    let currentHeights = new Array(bars).fill(4);
+    let targetHeights = new Array(bars).fill(4);
+    let tick = 0;
+
+    function animate() {
+        requestAnimationFrame(animate);
+
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Solo genera picos altos si está reproduciendo Y no está en silencio (muted)
+        const isAudible = !media.paused && !media.ended && !media.muted && media.volume > 0;
+        tick += 0.14;
+
+        const barWidth = (canvas.width / bars) * 0.62;
+        const gap = (canvas.width / bars) * 0.38;
+        let x = gap / 2;
+
+        // Degradado en tonos morado, neón y rojo acordes a tu borde y sombra
+        const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
+        gradient.addColorStop(0, "rgba(79, 38, 212, 0.85)");
+        gradient.addColorStop(0.55, "rgba(168, 85, 247, 0.85)");
+        gradient.addColorStop(1, "rgba(255, 42, 95, 0.95)");
+
+        for (let i = 0; i < bars; i++) {
+        if (isAudible) {
+                // Simula la física de graves (izquierda/centro) y agudos (derecha)
+        const centerWeight = 1 - Math.abs((i - bars / 2) / (bars / 2)) * 0.45;
+        const beat = Math.sin(tick * 1.4 + i * 0.35) * 0.5 + 0.5;
+        const subBeat = Math.cos(tick * 2.7 - i * 0.6) * 0.5 + 0.5;
+        const spike = Math.random() > 0.72 ? Math.random() * 0.45 : 0;
+
+        const energy = (beat * 0.5 + subBeat * 0.35 + spike) * centerWeight;
+                targetHeights[i] = Math.max(8, energy * (canvas.height * 0.82));
+            } else {
+         // Reposo suave cuando está pausado o en mute
+         targetHeights[i] = 4 + Math.sin(tick * 0.4 + i * 0.3) * 2;
+            }
+
+         // Suavizado de caída (gravedad realista de vúmetro)
+         const speed = targetHeights[i] > currentHeights[i] ? 0.35 : 0.12;
+         currentHeights[i] += (targetHeights[i] - currentHeights[i]) * speed;
+
+         const h = currentHeights[i];
+         const y = (canvas.height - h) / 2; // <-- Centra cada barra verticalmente
+
+         ctx.fillStyle = gradient;
+         ctx.beginPath();
+         ctx.roundRect(x, y, barWidth, h, 4); // <-- Redondea arriba y abajo por igual
+         ctx.fill();
+
+         x += barWidth + gap;
+            }
+        }
+
+    animate();
+    });
+</script>
+
+</body>
+</html>
